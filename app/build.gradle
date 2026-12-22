@@ -1,0 +1,17 @@
+plugins { id "com.android.application" }
+android {
+    namespace "rs.dscode.kabluda"
+    compileSdk 36
+    defaultConfig {
+        applicationId "rs.dscode.kabluda"
+        minSdk 26
+        targetSdk 36
+        // Za svako novo slanje na Play povecaj versionCode za 1
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes { release { minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    // Oba jezika stizu svakom igracu
+    bundle { language { enableSplit = false } }
+}
