@@ -47,7 +47,7 @@ jobs:
           P=rs.dscode.kabluda
           $A shell am start -W -n $P/.MainActivity; sleep 25
           $A exec-out screencap -p > /tmp/p/1.png
-          $A shell input tap 540 2022; sleep 4; $A exec-out screencap -p > /tmp/p/2.png
+          $A exec-out screencap -p > /tmp/p/1b.png; $A shell input tap 540 2022; sleep 2; $A exec-out screencap -p > /tmp/p/2a.png; sleep 10; $A exec-out screencap -p > /tmp/p/2.png
           $A shell input keyevent 4; sleep 3; $A exec-out screencap -p > /tmp/p/3.png
           $A shell pidof $P > /tmp/p/ziv.txt || true
           $A shell input keyevent 4; sleep 3; $A shell dumpsys activity activities | grep -m3 -iE "topResumed|ResumedActivity" > /tmp/p/nazad.txt || true
