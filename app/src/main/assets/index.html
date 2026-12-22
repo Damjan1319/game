@@ -50,6 +50,24 @@ footer{padding:6px 16px 18px}footer button{flex:1}
 <div id="fx"></div>
 <div class="ov" id="win" hidden><div class="box"><h2 id="wt">Upaljeno!</h2><p id="wp"></p><button class="go" id="nx" data-t="next"></button></div></div>
 <div class="ov" id="lose" hidden><div class="box"><h2 data-t="out"></h2><p id="lp"></p><button class="go" id="more"></button><button id="again" data-t="restart"></button></div></div>
+<style>
+#home{position:fixed;inset:0;z-index:2;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 16px 26px;overflow:hidden}
+#home[hidden]{display:none}
+#home nav{width:100%;max-width:488px;display:flex;justify-content:space-between}
+#home svg{flex:1;min-height:0;width:100%;max-width:520px;overflow:visible}
+#home h2{font-size:clamp(56px,19vw,92px);line-height:.95;font-weight:800;margin:0}
+#home p{margin:6px 0 22px;font-size:19px}
+#home .b{width:min(320px,100%);display:grid;gap:14px}
+#home .go{font-size:26px;min-height:68px;border-radius:22px}
+#home .go small{display:block;font-size:15px;font-weight:600;line-height:1}
+#hop{animation:hop 2.8s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes hop{0%,58%,100%{transform:none}62%,70%{transform:rotate(-5deg)}66%,74%{transform:rotate(5deg)}84%{transform:translateY(-42px)}92%{transform:translateY(4px)}}
+</style>
+<div id="home"><nav><button id="hlang"></button><button id="hsnd"></button></nav>
+<svg viewBox="0 0 400 330" aria-hidden="true"><g fill="none" stroke-linecap="round"><g stroke="#25182e" stroke-width="26"><path d="M66 52L250 30M58 292L196 262"/><path d="M430 372C392 262 312 290 236 176" stroke-width="42"/></g><g stroke-width="17"><path d="M66 52L250 30" stroke="#1fa24a"/><path d="M58 292L196 262" stroke="#1e78e6"/><path d="M430 372C392 262 312 290 236 176" stroke="#e5322d" stroke-width="29"/></g><path d="M66 52L250 30M58 292L196 262" stroke="#fff" stroke-width="7" stroke-dasharray="6 26"/></g>
+<g stroke="#25182e" stroke-width="5"><g fill="#1fa24a"><circle cx="66" cy="52" r="29"/><circle cx="250" cy="30" r="29"/></g><g fill="#1e78e6"><circle cx="58" cy="292" r="29"/><circle cx="196" cy="262" r="29"/></g><g fill="none" stroke-linecap="round" id="smiles"></g></g>
+<g id="hop"><g stroke="#25182e"><circle cx="222" cy="150" r="66" fill="#e5322d" stroke-width="11"/><g fill="#fff" stroke-width="5"><circle cx="196" cy="150" r="22"/><circle cx="248" cy="150" r="22"/></g><path d="M170 104L218 134M274 104L226 134" stroke-width="13" stroke-linecap="round"/><path d="M204 194q18-19 36 0" fill="none" stroke-width="8" stroke-linecap="round"/></g><circle cx="191" cy="155" r="10" fill="#25182e"/><circle cx="243" cy="155" r="10" fill="#25182e"/></g></svg>
+<h2>Kabluda</h2><p data-t="sub"></p><div class="b"><button class="go" id="play"><span data-t="play"></span><small id="plv"></small></button><button id="hlv" data-t="levels"></button></div></div>
 <div class="ov" id="pick" hidden><div class="box"><h2 data-t="levels"></h2><p data-t="lvinfo"></p><div id="grid"></div><button id="lang"></button><button id="cl" data-t="close"></button></div></div>
 <script>
 /*LOGIC*/
@@ -144,12 +162,12 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const OPEN_ALL=false; // u aplikaciji je false: nivoi se otključavaju redom
 const srp=n=>n%10===1&&n%100!==11?'potez':'poteza';
 const TXT={
-sr:{undo:'Vrati',restart:'Ispočetka',hint:'Pomoć',next:'Sledeći nivo',close:'Zatvori',levels:'Nivoi',lvinfo:'Crveni okvir je težak nivo.',out:'Nema više poteza',level:'Nivo ',snd:'Zvuk: ',yes:'da',no:'ne',lit:'upaljeno',mv:srp,lang:'English',
+sr:{play:'Igraj',sub:'Razmrsi. Spoji. Upali grad.',undo:'Vrati',restart:'Ispočetka',hint:'Pomoć',next:'Sledeći nivo',close:'Zatvori',levels:'Nivoi',lvinfo:'Crveni okvir je težak nivo.',out:'Nema više poteza',level:'Nivo ',snd:'Zvuk: ',yes:'da',no:'ne',lit:'upaljeno',mv:srp,lang:'English',
  hard:'Težak nivo!',won:'Upaljeno!',wonHard:'Težak nivo rešen!',nextSc:'Sledeće: ',prog:(a,b)=>`Osvetljeno ${a} od 5 u sceni „${b}“. `,great:n=>`Odlično, samo ${n} ${srp(n)}!`,perfect:n=>`Savršeno, ne može sa manje poteza od ${n}.`,used:(a,b)=>`Broj tvojih poteza: ${a}. Može i sa ${b}.`,
  one:'Falio ti je samo jedan potez!',need:n=>`Do kraja ti fali još ${n}.`,more:n=>`Još ${n} ${srp(n)}`,say:['Dosta!','Idem ja!','Ne mogu više!','Zdravo!'],
  sc:[['Ulica','Ulica sija!'],['Luna park','Luna park radi!'],['Luka','Luka je osvetljena!'],['Svemirska baza','Raketa poleće!']],
  tips:{1:'Prevuci utikač u utičnicu iste boje. Kablovi ne smeju da se dodiruju.',2:'Siva utičnica je slobodno mesto za premeštanje.',4:'Sada imaš ograničen broj poteza. Neke boje imaju više utičnica nego što treba.',6:'Nervozni utikač! Broj kaže koliko poteza još čeka. Poveži ga ili ga pomeri, inače otima tuđe mesto.',8:'Dva kabla mogu da budu iste boje.',9:'Utikač sa šrafom ne može da se pomera.',13:'Kabl ne sme da pređe preko gumenog bloka.',20:'Težak nivo sa dva nervozna utikača!'}},
-en:{undo:'Undo',restart:'Restart',hint:'Hint',next:'Next level',close:'Close',levels:'Levels',lvinfo:'A red frame means a hard level.',out:'Out of moves',level:'Level ',snd:'Sound: ',yes:'on',no:'off',lit:'lit',mv:n=>n===1?'move':'moves',lang:'Srpski',
+en:{play:'Play',sub:'Untangle. Match. Light it up.',undo:'Undo',restart:'Restart',hint:'Hint',next:'Next level',close:'Close',levels:'Levels',lvinfo:'A red frame means a hard level.',out:'Out of moves',level:'Level ',snd:'Sound: ',yes:'on',no:'off',lit:'lit',mv:n=>n===1?'move':'moves',lang:'Srpski',
  hard:'Hard level!',won:'All lit up!',wonHard:'Hard level solved!',nextSc:'Next up: ',prog:(a,b)=>`${b}: ${a} of 5 lit. `,great:n=>`Great, only ${n} moves!`,perfect:n=>`Perfect! ${n} moves is the minimum.`,used:(a,b)=>`You used ${a} moves. It can be done in ${b}.`,
  one:'You were just one move away!',need:n=>`You were ${n} moves away.`,more:n=>`${n} more moves`,say:['Enough!',"I'm off!",'Can\'t wait!','Bye!'],
  sc:[['The street','The street is glowing!'],['The funfair','The funfair is open!'],['The harbour','The harbour is lit!'],['The space base','We have lift-off!']],
@@ -165,12 +183,12 @@ function load(n,st){
   save.n=n;keep();L=makeLevel(n);at=st?st.at:L.start.slice();left=st?st.left??Infinity:L.limit;hist=st?st.hist:[];nv=st?st.nv:L.nv.slice();used=st?st.used:0;pend=hop=say=null;extra=st?st.extra:false;drag=null;sel=-1;hint=null;over=false;conf=[];bulbs=L.cables.map(()=>0);winT=0;$('fx').textContent='';
   plugs=at.map((s,i)=>({x:L.sockets[s].x,y:L.sockets[s].y}));
   mids=L.cables.map((_,k)=>({x:(plugs[2*k].x+plugs[2*k+1].x)/2+(calm?0:40),y:(plugs[2*k].y+plugs[2*k+1].y)/2-(calm?0:30),vx:0,vy:0}));
-  for(const o of['win','lose','pick'])$(o).hidden=true;
+  for(const o of['win','lose','pick','home'])$(o).hidden=true;
   $('tip').textContent=X.tips[n]||(L.hard?X.hard:'');refresh();if(left<=0&&!solved(L,at))lose()}
 function refresh(){
   on=L.cables.map((_,k)=>lit(L,at,k));on.forEach((o,i)=>{if(!o)bulbs[i]=0;else if(!bulbs[i]){bulbs[i]=performance.now()+(calm?0:480);fly(i)}});$('lv').textContent=X.level+save.n;
   $('mv').innerHTML=left===Infinity?on.filter(Boolean).length+'/'+on.length+'<small>'+X.lit+'</small>':left+'<small>'+X.mv(left)+'</small>';
-  $('mv').className=left<=2?'low':'';$('un').disabled=!hist.length;$('snd').textContent=X.snd+(save.mute?X.no:X.yes)}
+  $('mv').className=left<=2?'low':'';$('un').disabled=!hist.length;$('snd').textContent=$('hsnd').textContent=X.snd+(save.mute?X.no:X.yes);$('plv').textContent=X.level+save.n;$('hlang').textContent=X.lang}
 function move(p,s){
   const was=on.filter(Boolean).length;hist.push({at:at.slice(),nv:nv.slice()});at[p]=s;left--;used++;hint=null;sel=-1;
   const r=tick(L,at,nv,p);nv=r.jumps.length?L.nerv.map((q,i)=>r.jumps.some(z=>z[0]===q)?0:r.nv[i]):r.nv;refresh();
@@ -194,13 +212,16 @@ function lose(){over=true;beep(200,.3,'sawtooth',.08);const need=plan(L,at,nv,Ma
 $('nx').onclick=()=>load(save.n+1);$('again').onclick=$('re').onclick=()=>load(save.n);
 $('un').onclick=()=>{if(over||pend||!hist.length)return;const z=hist.pop();at=z.at;nv=z.nv;used--;left++;hint=null;sel=-1;beep(240,.06);refresh()};
 $('hi').onclick=()=>{if(over||pend)return;const[p,to]=plan(L,at,nv,Math.random,60)[0];hint={p,to};sel=-1;beep(600,.1)};
-$('snd').onclick=()=>{save.mute=!save.mute;keep();refresh();beep(500)};
+$('hsnd').onclick=$('snd').onclick=()=>{save.mute=!save.mute;keep();refresh();beep(500)};
 function setLang(l){save.lang=l;keep();X=TXT[l];document.documentElement.lang=l==='sr'?'sr-Latn':'en';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=X[e.dataset.t]);$('lang').textContent=X.lang}
-$('lang').onclick=()=>{setLang(save.lang==='sr'?'en':'sr');$('tip').textContent=X.tips[save.n]||(L.hard?X.hard:'');refresh()};
+$('hlang').onclick=$('lang').onclick=()=>{setLang(save.lang==='sr'?'en':'sr');$('tip').textContent=X.tips[save.n]||(L.hard?X.hard:'');refresh()};
 // Android dugme „nazad“: vraća true ako je nešto zatvoreno
-window.gameBack=()=>{if(!$('pick').hidden){$('pick').hidden=true;return true}return false};
+window.gameBack=()=>{if(!$('pick').hidden){$('pick').hidden=true;return true}if($('home').hidden){goHome();return true}return false};
+function goHome(){if(over)load(solved(L,at)?save.n+1:save.n);refresh();$('home').hidden=false}
+$('play').onclick=()=>{$('home').hidden=true;beep(520,.12);beep(780,.16,'triangle',.16,.1)};
+$('smiles').innerHTML=[[66,52],[250,30],[58,292],[196,262]].map(([x,y])=>`<path d="M${x-17} ${y}a6 7 0 0 1 12 0M${x+5} ${y}a6 7 0 0 1 12 0M${x-7} ${y+9}q7 8 14 0"/>`).join('');
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
-$('lv').onclick=()=>{const top=OPEN_ALL?1e9:Math.max(save.n,1,...save.done.map(x=>x+1)),m=Math.max(60,Math.ceil((save.n+10)/5)*5);$('grid').innerHTML=Array.from({length:m},(_,i)=>i+1).map(n=>`<button data-n="${n}" ${n>top?"disabled":""} class="${save.done.includes(n)?'done':''} ${n%5?'':'hard'} ${n===save.n?'now':''}">${n}</button>`).join('');$('pick').hidden=false};
+$('hlv').onclick=$('lv').onclick=()=>{const top=OPEN_ALL?1e9:Math.max(save.n,1,...save.done.map(x=>x+1)),m=Math.max(60,Math.ceil((save.n+10)/5)*5);$('grid').innerHTML=Array.from({length:m},(_,i)=>i+1).map(n=>`<button data-n="${n}" ${n>top?"disabled":""} class="${save.done.includes(n)?'done':''} ${n%5?'':'hard'} ${n===save.n?'now':''}">${n}</button>`).join('');$('pick').hidden=false};
 $('grid').onclick=e=>{const n=+e.target.dataset.n;if(n)load(n)};$('cl').onclick=()=>$('pick').hidden=true;
 const pos=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/k,y:(e.clientY-b.top)/k}};
 const near=(list,q,r,ok)=>{let b=-1,d=r;list.forEach((s,i)=>{const z=Math.hypot(s.x-q.x,s.y-q.y);if(z<d&&ok(i)){d=z;b=i}});return b};
@@ -306,7 +327,7 @@ function frame(t){requestAnimationFrame(frame);const dt=Math.min(2,(t-now)/16.7|
   conf=conf.filter(c=>c.y<H+20);conf.forEach(c=>{c.vy+=.28*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.r+=.15;g.save();g.translate(c.x,c.y);g.rotate(c.r);g.fillStyle=c.c;g.fillRect(-5,-3,10,6);g.restore()})}
 setLang(TXT[save.lang]?save.lang:'en');
 const hot=window.claude?.hot;hot?.snapshot(()=>({n:save.n,at:pend?pend.at:at,nv:pend?pend.nv:nv,used,left:left===Infinity?null:left,hist,extra}));
-const start=d=>{load(d&&d.n?d.n:save.n,d&&d.at&&d.nv&&!solved(makeLevel(d.n),d.at)?d:null);requestAnimationFrame(frame)};
+const start=d=>{load(d&&d.n?d.n:save.n,d&&d.at&&d.nv&&!solved(makeLevel(d.n),d.at)?d:null);$('home').hidden=!!(d&&d.n);requestAnimationFrame(frame)};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>
